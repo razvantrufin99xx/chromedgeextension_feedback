@@ -1,0 +1,76 @@
+I'll create a small extension (manifest, popup UI, content script, background) plus a PHP/MySQL server endpoint, DB helper, and SQL/README. Expected outcome: you can load the extension in Chrome/Edge and POST feedback to your PHP endpoint (replace placeholders with your server details). I'll now write the files into the workspace.
+
+Created 7 todos
+
+manifest.json
+popup.html
+popup.js
+content.js
+background.js
+icon16.png
+icon48.png
+icon128.png
+db.php
+save_feedback.php
+create_table.sql
+README.md
+Now I'll mark the planned todos as completed for the files I created.
+
+Starting (7/7) Apply and verify files
+
+Progress update — what I did
+
+Created a Chrome / Edge extension scaffold in extension:
+manifest.json (MV3)
+popup.html, popup.js — UI to collect feedback and send it to the server
+content.js — collects selection, title, meta description, and small table data from the active page
+background.js — minimal service worker
+placeholder icons in icons (replace with real PNGs)
+Created server-side code in server:
+db.php — PDO helper (fill with your DB credentials)
+save_feedback.php — JSON POST endpoint that inserts feedback into MySQL (prepared statements, basic validation, CORS header)
+create_table.sql — SQL to create feedback table
+Added README.md with setup and security notes.
+Files added (brief purpose)
+
+manifest.json — extension config (permissions, content scripts, service worker)
+popup.html & popup.js — user-facing UI and logic to POST JSON to your PHP endpoint
+content.js — extracts selected text and some structured data (up to 3 small tables)
+background.js — install logging; placeholder for future logic
+extension/icons/* — placeholder images (replace)
+db.php — DB credentials + get_pdo()
+save_feedback.php — accepts JSON and saves to DB
+create_table.sql — table DDL
+README.md — instructions and notes
+Next steps for you (one-time edits you must make)
+
+Host the PHP files:
+
+Put save_feedback.php and db.php on your Apache/PHP site (HTTPS recommended).
+Update db.php with your MySQL credentials.
+Run the SQL in create_table.sql to create the feedback table.
+Update extension config:
+
+In popup.js set SERVER_URL to your endpoint, e.g.:
+const SERVER_URL = 'https://your-domain.com/save_feedback.php';
+In manifest.json change host_permissions from https://example.com/* to your endpoint origin, e.g. https://your-domain.com/*
+Load the extension in Chrome/Edge:
+
+Open Extensions → Developer mode → Load unpacked → select the extension folder.
+Test:
+
+Open any page, select some text (optional), click the extension, enter feedback and click Send.
+Verify the record appears in your DB (or save_feedback.php returns JSON with "ok": true and an id).
+Security & production notes
+
+The endpoint currently sets Access-Control-Allow-Origin: * for convenience during development. Restrict this in production to your extension origin or server origin.
+Consider adding an API key or simple token to prevent unsolicited POSTs.
+Add server-side rate-limiting and further sanitization/validation for large payloads.
+Use HTTPS to protect payloads in transit.
+If you want, I can:
+
+Replace the placeholder icons with lightweight SVG/PNG assets.
+Add an optional API-key header flow (extension includes key stored in chrome.storage and PHP checks it).
+Add a small integration test (curl request) or a post-receive web UI to view feedback rows.
+Implement automatic screenshot capture (requires additional permissions and user consent).
+Which of the follow-ups above would you like me to implement next?
